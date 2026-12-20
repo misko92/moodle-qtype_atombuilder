@@ -1,0 +1,185 @@
+/* Bohr diagram: the picture, with the buttons next to it or below it. */
+.qtype_atombuilder_bohr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+}
+
+.qtype_atombuilder_picture {
+    width: 100%;
+    max-width: 23rem;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.qtype_atombuilder_finished .qtype_atombuilder_picture {
+    max-width: 16rem;
+}
+
+.qtype_atombuilder_picture text {
+    font-size: 18px;
+    font-weight: bold;
+    text-anchor: middle;
+    fill: currentcolor;
+}
+
+.qtype_atombuilder_nucleus {
+    fill: color-mix(in srgb, currentcolor 12%, transparent);
+    stroke: currentcolor;
+    stroke-width: 1.5;
+}
+
+.qtype_atombuilder_ring {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+}
+
+.qtype_atombuilder_empty .qtype_atombuilder_ring {
+    stroke-dasharray: 4 5;
+    opacity: 0.45;
+}
+
+.qtype_atombuilder_finished .qtype_atombuilder_empty {
+    display: none;
+}
+
+.qtype_atombuilder_electrons circle {
+    fill: #1769c2;
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+/* Invisible, and wide enough for a finger. */
+.qtype_atombuilder_hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 27;
+    pointer-events: none;
+}
+
+.qtype_atombuilder:not(.qtype_atombuilder_finished) .qtype_atombuilder_hit {
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.qtype_atombuilder_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.qtype_atombuilder_row label {
+    margin: 0;
+}
+
+/* At least 16px, or Safari on an iPad zooms in on the box. */
+.que .qtype_atombuilder_row input.form-control {
+    width: 5rem;
+    min-height: 2.75rem;
+    font-size: max(1rem, 16px);
+    text-align: center;
+}
+
+.qtype_atombuilder_stepper {
+    display: flex;
+    align-items: center;
+}
+
+.qtype_atombuilder_number {
+    width: 2.6rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.qtype_atombuilder .btn {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-color: currentcolor;
+    color: inherit;
+    touch-action: manipulation;
+}
+
+.qtype_atombuilder_stepper .btn {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.qtype_atombuilder_bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.qtype_atombuilder_count {
+    font-weight: bold;
+}
+
+/* Orbital diagram. */
+.qtype_atombuilder_orbitals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.2rem;
+}
+
+.qtype_atombuilder_boxes {
+    display: flex;
+}
+
+.qtype_atombuilder_box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 3.2rem;
+    padding: 0;
+    border: 2px solid currentcolor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.55rem;
+    letter-spacing: -0.12em;
+    text-indent: -0.12em;
+    line-height: 1;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.qtype_atombuilder_box + .qtype_atombuilder_box {
+    margin-left: -2px;
+}
+
+button.qtype_atombuilder_box:focus-visible {
+    z-index: 1;
+    outline: 3px solid #1769c2;
+}
+
+.qtype_atombuilder_name {
+    margin-top: 0.25rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.qtype_atombuilder_howto {
+    margin-bottom: 0.8rem;
+}
+
+.qtype_atombuilder_howto summary {
+    padding: 0.5rem 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.qtype_atombuilder_allright {
+    font-weight: bold;
+}
+
+.qtype_atombuilder_key {
+    font-family: monospace;
+}
