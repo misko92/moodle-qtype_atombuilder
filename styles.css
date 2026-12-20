@@ -25,7 +25,8 @@
 }
 
 .qtype_atombuilder_nucleus {
-    fill: color-mix(in srgb, currentcolor 12%, transparent);
+    fill: currentcolor;
+    fill-opacity: 0.12;
     stroke: currentcolor;
     stroke-width: 1.5;
 }
@@ -80,7 +81,7 @@
 .que .qtype_atombuilder_row input.form-control {
     width: 5rem;
     min-height: 2.75rem;
-    font-size: max(1rem, 16px);
+    font-size: 16px; /* 16px or more: iPad Safari does not zoom in. */
     text-align: center;
 }
 

@@ -178,7 +178,8 @@ class qtype_atombuilder_question extends question_graded_automatically {
 
     #[\Override]
     public function get_expected_data() {
-        return ['d' => PARAM_RAW_TRIMMED] + ($this->get_atom()->nucleus ? ['p' => PARAM_RAW_TRIMMED, 'n' => PARAM_RAW_TRIMMED] : []);
+        $nucleus = $this->get_atom()->nucleus ? ['p' => PARAM_RAW_TRIMMED, 'n' => PARAM_RAW_TRIMMED] : [];
+        return ['d' => PARAM_RAW_TRIMMED] + $nucleus;
     }
 
     #[\Override]

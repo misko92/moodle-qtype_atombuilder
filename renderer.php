@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Renderer for the atom builder question type.
  *
@@ -120,7 +121,8 @@ class qtype_atombuilder_renderer extends qtype_with_combined_feedback_renderer {
             'data-region' => $region]);
         if ($atom->nucleus) {
             $written = fn($v, $symbol) => ($v === '' ? '?' : $v) . ' ' . $symbol;
-            $nucleus = $text(153, $written($response['p'] ?? '', 'p⁺'), 'p') . $text(175, $written($response['n'] ?? '', 'n⁰'), 'n');
+            $nucleus = $text(153, $written($response['p'] ?? '', 'p⁺'), 'p')
+                . $text(175, $written($response['n'] ?? '', 'n⁰'), 'n');
         } else {
             $nucleus = $text(166, $atom->symbol, 'symbol');
         }
@@ -134,10 +136,14 @@ class qtype_atombuilder_renderer extends qtype_with_combined_feedback_renderer {
                 $electrons .= html_writer::tag('circle', '', ['cx' => round(160 + $r * sin($angle), 1),
                     'cy' => round(160 - $r * cos($angle), 1), 'r' => 7.5]);
             }
-            $out .= html_writer::tag('g', html_writer::tag('circle', '', ['cx' => 160, 'cy' => 160, 'r' => $r,
-                'class' => 'qtype_atombuilder_ring']) . html_writer::tag('g', $electrons, ['class' => 'qtype_atombuilder_electrons'])
+            $out .= html_writer::tag(
+                'g',
+                html_writer::tag('circle', '', ['cx' => 160, 'cy' => 160, 'r' => $r,
+                'class' => 'qtype_atombuilder_ring'])
+                . html_writer::tag('g', $electrons, ['class' => 'qtype_atombuilder_electrons'])
                 . html_writer::tag('circle', '', ['cx' => 160, 'cy' => 160, 'r' => $r, 'class' => 'qtype_atombuilder_hit']),
-                ['data-shell' => $shell - 1, 'data-radius' => $r, 'class' => $n ? '' : 'qtype_atombuilder_empty']);
+                ['data-shell' => $shell - 1, 'data-radius' => $r, 'class' => $n ? '' : 'qtype_atombuilder_empty']
+            );
         }
         return html_writer::tag('svg', $out, ['viewBox' => '0 0 320 320', 'role' => 'img', 'class' => 'qtype_atombuilder_picture',
             'aria-label' => $this->str('diagram_bohr'), 'xmlns' => 'http://www.w3.org/2000/svg']);

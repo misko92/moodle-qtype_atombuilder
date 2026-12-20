@@ -29,9 +29,9 @@ $string['allright'] = '✅ ¡Correcto! Tu diagrama está bien.';
 $string['atoms'] = 'Átomos e iones';
 $string['atoms_help'] = 'Un átomo o ion por línea. Cada estudiante recibe una línea al azar.
 
-* `Na` es un átomo de sodio; `Na-23` también da el número de masa.
-* `Al^3+` y `Al-27^3+` son iones.
-* El texto después de `|` es la nota.
+* "Na" es un átomo de sodio; "Na-23" también da el número de masa.
+* "Al^3+" y "Al-27^3+" son iones.
+* El texto después de "|" es la nota.
 
 El diagrama correcto se calcula a partir de esto. Los diagramas de Bohr llegan hasta el calcio y los de orbitales hasta el kriptón. Los átomos de cromo y cobre no se incluyen, porque no siguen el orden de llenado.
 

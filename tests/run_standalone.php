@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Tests of the checking that need no Moodle: php tests/run_standalone.php.
  *
@@ -40,7 +41,8 @@ $check = function (string $what, $got, $want) use (&$passed, &$failed) {
         return;
     }
     $failed++;
-    echo "FAILED $what: got ", json_encode($got, JSON_UNESCAPED_UNICODE), ', wanted ', json_encode($want, JSON_UNESCAPED_UNICODE), "\n";
+    echo "FAILED $what: got ", json_encode($got, JSON_UNESCAPED_UNICODE);
+    echo ', wanted ', json_encode($want, JSON_UNESCAPED_UNICODE), "\n";
 };
 $codes = fn(atom $a, array $r) => array_column($a->grade($r)['codes'], 'code');
 
@@ -61,14 +63,18 @@ foreach (array_keys(atom::ELEMENTS) as $i => $symbol) {
 }
 
 // Known diagrams.
-foreach (['He' => '2,0,0,0', 'C' => '2,4,0,0', 'Al' => '2,8,3,0', 'Ar' => '2,8,8,0', 'K' => '2,8,8,1', 'Ca' => '2,8,8,2',
-    'Na^+' => '2,8,0,0', 'O^2-' => '2,8,0,0', 'Cl^-' => '2,8,8,0', 'K^+' => '2,8,8,0'] as $text => $key) {
+foreach (
+    ['He' => '2,0,0,0', 'C' => '2,4,0,0', 'Al' => '2,8,3,0', 'Ar' => '2,8,8,0', 'K' => '2,8,8,1', 'Ca' => '2,8,8,2',
+    'Na^+' => '2,8,0,0', 'O^2-' => '2,8,0,0', 'Cl^-' => '2,8,8,0', 'K^+' => '2,8,8,0'] as $text => $key
+) {
     $check("bohr $text", (new atom($text))->key(), $key);
 }
-foreach (['H' => '1,0,000,0,000,0', 'N' => '2,2,111,0,000,0', 'O' => '2,2,211,0,000,0', 'Al' => '2,2,222,2,100,0',
+foreach (
+    ['H' => '1,0,000,0,000,0', 'N' => '2,2,111,0,000,0', 'O' => '2,2,211,0,000,0', 'Al' => '2,2,222,2,100,0',
     'K' => '2,2,222,2,222,1,00000,000', 'Fe' => '2,2,222,2,222,2,21111,000', 'Fe^2+' => '2,2,222,2,222,0,21111,000',
     'Fe^3+' => '2,2,222,2,222,0,11111,000', 'Cu^+' => '2,2,222,2,222,0,22222,000', 'Cr^3+' => '2,2,222,2,222,0,11100,000',
-    'Zn^2+' => '2,2,222,2,222,0,22222,000', 'Br^-' => '2,2,222,2,222,2,22222,222', 'S^2-' => '2,2,222,2,222,0'] as $text => $key) {
+    'Zn^2+' => '2,2,222,2,222,0,22222,000', 'Br^-' => '2,2,222,2,222,2,22222,222', 'S^2-' => '2,2,222,2,222,0'] as $text => $key
+) {
     $check("orbital $text", (new atom($text, atom::ORBITAL))->key(), $key);
 }
 
@@ -90,9 +96,11 @@ $check('neutral +', $codes(new atom('Al^3+'), ['d' => '2,8,3,0']), ['neutralposi
 $check('neutral -', $codes(new atom('F^-'), ['d' => '2,7,0,0']), ['neutralnegative']);
 $check('gained', $codes(new atom('Na^+'), ['d' => '2,8,2,0']), ['gained']);
 $check('lost', $codes(new atom('O^2-'), ['d' => '2,4,0,0']), ['lost']);
-$check('unreadable', [(new atom('Na'))->grade(['d' => '2,8,x,0'])['fraction'], (new atom('Na'))->grade(['d' => '2,8'])['fraction']], [0.0, 0.0]);
+$plainna = new atom('Na');
+$check('unreadable', [$plainna->grade(['d' => '2,8,x,0'])['fraction'], $plainna->grade(['d' => '2,8'])['fraction']], [0.0, 0.0]);
 $check('all or nothing', (new atom('Mg'))->grade(['d' => '2,8,1,0'])['fraction'], 0.0);
-$check('neutral atom scores the nucleus only', (new atom('Mg-24^2+', atom::BOHR, true))->grade(['d' => '2,8,2,0', 'p' => '12', 'n' => '12'])['fraction'], 0.4);
+$mg = new atom('Mg-24^2+', atom::BOHR, true);
+$check('neutral atom scores the nucleus only', $mg->grade(['d' => '2,8,2,0', 'p' => '12', 'n' => '12'])['fraction'], 0.4);
 $check('electrons only', $na->grade(['d' => '2,8,1,0'])['fraction'], 0.6);
 
 // Mistakes in an orbital diagram.
@@ -108,18 +116,27 @@ $check('neutral Fe', $codes(new atom('Fe^2+', atom::ORBITAL), ['d' => '2,2,222,2
 
 // The text.
 $al = new atom('Al-27^3+');
-$check('titles', [$al->title(), $al->title('es_mx'), $na->title(), (new atom('Na'))->title()],
-    ['Al^3+ (aluminum-27)', 'Al^3+ (aluminio-27)', 'sodium-23', 'sodium (Na)']);
+$check(
+    'titles',
+    [$al->title(), $al->title('es_mx'), $na->title(), (new atom('Na'))->title()],
+    ['Al^3+ (aluminum-27)', 'Al^3+ (aluminio-27)', 'sodium-23', 'sodium (Na)']
+);
 $check('pretty', [$al->pretty(), $al->configuration(), (new atom('Cl^-'))->pretty()], ['Al³⁺', '1s² 2s² 2p⁶', 'Cl⁻']);
-$check('write', [$na->write(['d' => '2,8,1,0', 'p' => '11']), $n->write(['d' => '2,2,210,0,000,0'])],
-    ['11 p⁺, ? n⁰; 2, 8, 1', '1s ↑↓, 2s ↑↓, 2p ↑↓ ↑ _']);
+$check(
+    'write',
+    [$na->write(['d' => '2,8,1,0', 'p' => '11']), $n->write(['d' => '2,2,210,0,000,0'])],
+    ['11 p⁺, ? n⁰; 2, 8, 1', '1s ↑↓, 2s ↑↓, 2p ↑↓ ↑ _']
+);
 
 $h = new atom('H-1', atom::BOHR, true);
 $check('no neutrons', [$h->write($h->correct_response()), $h->grade($h->correct_response())['fraction']], ['1 p⁺, 0 n⁰; 1', 1.0]);
 
 // Keys that cannot be used.
-foreach (['na' => 'atom', 'Xx' => 'element', 'Rb' => 'element', 'H^+' => 'electrons', 'Na-3' => 'mass', 'Na-230' => 'mass', 'Sc' => 'bohr',
-    'Na3+' => 'atom', 'Na' => 'nomass', 'Ca^2-' => 'bohr', 'Ne^-' => 'ion'] as $text => $code) {
+foreach (
+    ['na' => 'atom', 'Xx' => 'element', 'Rb' => 'element', 'H^+' => 'electrons', 'Na-3' => 'mass', 'Na-230' => 'mass',
+        'Sc' => 'bohr',
+    'Na3+' => 'atom', 'Na' => 'nomass', 'Ca^2-' => 'bohr', 'Ne^-' => 'ion'] as $text => $code
+) {
     try {
         new atom($text, atom::BOHR, true);
         $check("bad $text", 'fine', $code);

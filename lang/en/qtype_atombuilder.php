@@ -29,9 +29,9 @@ $string['allright'] = '✅ Correct! Your diagram is right.';
 $string['atoms'] = 'Atoms and ions';
 $string['atoms_help'] = 'One atom or ion per line. Each student gets one line at random.
 
-* `Na` is a sodium atom, `Na-23` gives the mass number too.
-* `Al^3+` and `Al-27^3+` are ions.
-* Text after `|` is the note.
+* "Na" is a sodium atom, "Na-23" gives the mass number too.
+* "Al^3+" and "Al-27^3+" are ions.
+* Text after "|" is the note.
 
 The right diagram is worked out from this. Bohr diagrams go up to calcium, orbital diagrams up to krypton. Chromium and copper atoms are left out, because they do not follow the filling order.
 
